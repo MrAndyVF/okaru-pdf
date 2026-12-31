@@ -735,7 +735,7 @@ namespace okaru::pdf {
       return ui::button({
           .glyph = glyph,
           .selected = on,
-          .variant = on ? ButtonVariant::Secondary : ButtonVariant::Ghost,
+          .variant = ButtonVariant::Ghost,
           .tooltip = std::move(tooltip),
           .onClick = std::move(onClick),
       });
@@ -935,7 +935,7 @@ namespace okaru::pdf {
       return ui::button({
           .glyph = glyph,
           .selected = on,
-          .variant = on ? ButtonVariant::Secondary : ButtonVariant::Ghost,
+          .variant = ButtonVariant::Ghost,
           .tooltip = std::move(tooltip),
           .onClick = std::move(onClick),
       });
@@ -1216,8 +1216,9 @@ namespace okaru::pdf {
         card->addChild(
             ui::button({
                 .text = m_choiceField.choices[i],
+                .selected = index == m_choiceField.selected,
                 .contentAlign = ButtonContentAlign::Start,
-                .variant = index == m_choiceField.selected ? ButtonVariant::Secondary : ButtonVariant::Ghost,
+                .variant = ButtonVariant::Ghost,
                 .onClick = [this, index] {
                   DeferredCall::callLater([this, index] {
                     m_overlay = Overlay::None;
