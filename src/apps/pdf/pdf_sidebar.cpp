@@ -64,7 +64,7 @@ namespace okaru::pdf {
     row.m_background->setSize(width, height);
     row.m_background->setRadius(Style::radiusMd * m_scale);
     row.m_background->setFill(
-        hovered && entry.page >= 0 ? colorSpecFromRole(ColorRole::OnSurface, 0.08F) : clearColorSpec()
+        hovered && entry.page >= 0 ? colorSpecFromRole(ColorRole::SurfaceContainerHigh) : clearColorSpec()
     );
     const float indent = (Style::spaceSm + 12.0F * static_cast<float>(std::min(entry.depth, kMaxIndent))) * m_scale;
     row.m_label->setText(entry.title);
@@ -112,8 +112,8 @@ namespace okaru::pdf {
     cell.m_frame->setSize(width, height);
     cell.m_frame->setRadius(Style::radiusMd * m_scale);
     cell.m_frame->setFill(
-        current       ? colorSpecFromRole(ColorRole::Primary, 0.18F)
-            : hovered ? colorSpecFromRole(ColorRole::OnSurface, 0.06F)
+        current       ? colorSpecFromRole(ColorRole::PrimaryContainer)
+            : hovered ? colorSpecFromRole(ColorRole::SurfaceContainerHigh)
                       : clearColorSpec()
     );
 
